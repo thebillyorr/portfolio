@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+
+const { title, description, home = false } = Astro.props;
+const writing = Astro.url.pathname.startsWith('/blogs');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        {
+          home ? (
+            <h1 class="name">
+              <a href="/">Billy Orr</a>
+            </h1>
+          ) : (
+            <a class="name" href="/">
+              Billy Orr
+            </a>
+          )
+        }
+        <nav aria-label="Sections">
+          <a href="/blogs" aria-current={writing ? 'page' : undefined}>Writing</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Elsewhere">
+          <a href="https://www.linkedin.com/in/thebillyorr">LinkedIn</a>
+          <a href="https://github.com/thebillyorr">GitHub</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

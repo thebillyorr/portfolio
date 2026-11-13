@@ -1,0 +1,232 @@
+:root {
+  --paper: #f7f6f3;
+  --ink: #1c1b19;
+  --muted: #5c574f;
+  --rule: #ddd9d2;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.wrap {
+  width: min(40rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #e6e1d6;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.site-header {
+  padding-top: 2rem;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+nav {
+  font-size: 1.05rem;
+}
+
+main {
+  padding: 2.75rem 0 1rem;
+}
+
+main > :first-child {
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.projects,
+.writing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.projects li,
+.writing li {
+  margin: 0 0 1.6rem;
+}
+
+.projects h3,
+.entry {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.projects h3 a,
+.entry a {
+  text-underline-offset: 0.15em;
+}
+
+.projects li > p,
+.writing li > p:not(.entry),
+.lede,
+.date,
+.entry time,
+.site-footer {
+  color: var(--muted);
+}
+
+.also {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.entry time,
+.date {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.date {
+  margin: 0.35rem 0 1.75rem;
+}
+
+.site-footer {
+  padding: 2.5rem 0 3rem;
+  font-size: 1rem;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.prose h2 {
+  margin-top: 2rem;
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.prose pre {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: #efece4;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose pre code {
+  font-size: inherit;
+}
+
+.prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 36rem) {
+  body {
+    font-size: 1.05rem;
+  }
+
+  .entry {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
