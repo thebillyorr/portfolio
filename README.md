@@ -1,6 +1,6 @@
 # Portfolio
 
-A static personal site. The page is a short introduction and a list of projects. Writing is Markdown.
+A static personal site. The home page is a short introduction. Writing is Markdown. Projects link out to their own addresses.
 
 ## Run
 
@@ -11,7 +11,7 @@ npm run dev
 
 ## Add a post
 
-Create a file in `src/content/blogs`, for example `src/content/blogs/first-note.md`.
+Create a file in `src/content/blog`, for example `src/content/blog/first-note.md`.
 
 ```md
 ---
@@ -23,8 +23,8 @@ date: 2026-11-12
 The essay goes here.
 ```
 
-The date is a calendar day, `YYYY-MM-DD`. The file name becomes the URL: `/blogs/first-note`.
+The date is a calendar day, `YYYY-MM-DD`. The file name becomes the URL: `/blog/first-note`.
 
 ## Add a project
 
-Edit the list in `src/data/projects.ts`. The home page reads that list. Projects stay on their own addresses. This site only links to them.
+Edit the list in `src/data/projects.ts`. A project on this site is a name, a sentence or two, and the address where it actually lives.

@@ -8,7 +8,20 @@ interface Props {
 }
 
 const { title, description, home = false } = Astro.props;
-const writing = Astro.url.pathname.startsWith('/blogs');
+const path = Astro.url.pathname;
+const blog = path === '/blog' || path.startsWith('/blog/');
+const projects = path === '/projects' || path.startsWith('/projects/');
+
+const sections = [
+  { label: 'Blog', href: '/blog', current: blog },
+  { label: 'Projects', href: '/projects', current: projects },
+];
+
+const elsewhere = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/thebillyorr' },
+  { label: 'GitHub', href: 'https://github.com/thebillyorr' },
+  { label: 'Instagram', href: 'https://www.instagram.com/106network' },
+];
 ---
 
 <!doctype html>
@@ -26,17 +39,23 @@ const writing = Astro.url.pathname.startsWith('/blogs');
       <header class="site-header">
         {
           home ? (
-            <h1 class="name">
+            <h1 class="site-name">
               <a href="/">Billy Orr</a>
             </h1>
           ) : (
-            <a class="name" href="/">
+            <a class="site-name" href="/">
               Billy Orr
             </a>
           )
         }
-        <nav aria-label="Sections">
-          <a href="/blogs" aria-current={writing ? 'page' : undefined}>Writing</a>
+        <nav class="sections" aria-label="Sections">
+          {
+            sections.map((link) => (
+              <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
         </nav>
       </header>
       <main>
@@ -44,8 +63,13 @@ const writing = Astro.url.pathname.startsWith('/blogs');
       </main>
       <footer class="site-footer">
         <nav aria-label="Elsewhere">
-          <a href="https://www.linkedin.com/in/thebillyorr">LinkedIn</a>
-          <a href="https://github.com/thebillyorr">GitHub</a>
+          {
+            elsewhere.map((link) => (
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ))
+          }
         </nav>
       </footer>
     </div>

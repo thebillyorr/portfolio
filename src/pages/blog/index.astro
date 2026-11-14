@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { formatDate, isoDate } from '../../lib/dates';
+import { getPosts, postPath } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Layout title="Blog · Billy Orr" description="Notes by Billy Orr.">
+  <h1 class="sr">Blog</h1>
+  <ul class="rows">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={postPath(post)}>
+            <span class="row-head">
+              <span class="title">{post.data.title}</span>
+              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+            </span>
+            <span class="desc">{post.data.description}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

@@ -18,7 +18,7 @@ const { Content } = await render(post);
 
 <Layout title={`${post.data.title} · Billy Orr`} description={post.data.description}>
   <article>
-    <h1 class="name">{post.data.title}</h1>
+    <h1>{post.data.title}</h1>
     <p class="date">
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
     </p>
