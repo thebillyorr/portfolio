@@ -12,10 +12,20 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -107,6 +117,10 @@ article h1 {
 }
 
 .date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.15rem;
   margin: 0 0 1.75rem;
   color: var(--quiet);
 }
@@ -205,22 +219,224 @@ article h1 {
   border-left: 1px solid var(--rule);
 }
 
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.35rem 0;
+  border: 0;
+}
+
+.prose img[src*="delimiters"] {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.prose .diagram {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.prose .diagram-label {
+  margin: 0 0 0.75rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.prose .diagram-compare {
+  display: grid;
+  gap: 1rem;
+}
+
+.prose .diagram-pane {
+  margin: 0;
+}
+
+.prose .diagram-pane + .diagram-pane {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.prose .diagram-line {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.prose .diagram-gaps {
+  display: flex;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.55rem;
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
+.prose .diagram-gaps span {
+  flex: 1;
+  text-align: center;
+}
+
+.prose .diagram-note {
+  margin: 0.45rem 0 0;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.prose .diagram-zh {
+  letter-spacing: 0.12em;
+}
+
+.prose .diagram-split {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .prose .diagram-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .prose .diagram-pane + .diagram-pane {
+    padding-top: 0;
+    padding-left: 1.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.prose .diagram-gloss {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--rule);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.prose .diagram-mark {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose .katex-display {
+  margin: 1.25rem 0 0.35rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Long Viterbi recurrence: keep one line inside the narrow reading column. */
+.prose > .katex-display:last-of-type {
+  font-size: 0.7em;
+}
+
+/* Definition line under a display formula — caption-like, not a new paragraph beat. */
+.prose .katex-display + p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  color: var(--quiet);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.prose .diagram-caption {
+  margin: -0.85rem 0 1.35rem;
+  color: var(--quiet);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.prose pre + .diagram-caption {
+  margin-top: -0.55rem;
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.prose th:first-child,
+.prose td:first-child {
+  text-align: left;
+}
+
 .prose code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.86em;
 }
 
-.prose pre {
+.prose pre,
+.prose pre.astro-code {
   margin: 0 0 1.25rem;
   padding: 0.9rem 1rem;
   overflow-x: auto;
-  background: #efece6;
+  /* Shiki themes set an inline background-color; force paper-matching transparency. */
+  background: transparent !important;
+  background-color: transparent !important;
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
 .prose pre code {
   font-size: inherit;
+}
+
+.prose .footnote-ref {
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+
+.prose .footnotes {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.prose .footnotes ol {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.prose .footnotes li + li {
+  margin-top: 0.85rem;
+}
+
+.prose .footnotes p {
+  margin: 0;
+}
+
+.prose .footnotes a {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.prose .footnote-back {
+  margin-left: 0.25em;
+  text-decoration: none;
 }
 
 @media (max-width: 36rem) {
@@ -245,5 +461,90 @@ article h1 {
 
   article h1 {
     font-size: 1.45rem;
+  }
+}
+
+/* Desktop reading rail — h2-only equal hairlines; labels on hover. */
+.reading-rail {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .reading-rail:not([hidden]) {
+    display: block;
+    position: fixed;
+    top: 50%;
+    right: max(1.25rem, calc((100vw - 36rem) / 2 - 11rem));
+    z-index: 5;
+    width: 10rem;
+    transform: translateY(-50%);
+  }
+
+  .reading-rail-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+  }
+
+  .reading-rail-link {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 10rem;
+    color: var(--quiet);
+    text-decoration: none;
+  }
+
+  .reading-rail-mark {
+    flex: 0 0 auto;
+    display: block;
+    width: 1.1rem;
+    height: 1px;
+    background: var(--rule);
+    transition: background-color 120ms ease, width 120ms ease;
+  }
+
+  .reading-rail-label {
+    flex: 1 1 auto;
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    color: var(--quiet);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transition: opacity 120ms ease, max-width 120ms ease;
+  }
+
+  .reading-rail.is-expanded .reading-rail-label {
+    max-width: 8rem;
+    opacity: 1;
+  }
+
+  .reading-rail-link.is-active {
+    color: var(--ink);
+  }
+
+  .reading-rail-link.is-active .reading-rail-mark {
+    width: 1.35rem;
+    background: var(--ink);
+  }
+
+  .reading-rail-link.is-active .reading-rail-label {
+    color: var(--ink);
+  }
+
+  .reading-rail-link:hover .reading-rail-mark,
+  .reading-rail-link:focus-visible .reading-rail-mark {
+    background: var(--ink);
   }
 }

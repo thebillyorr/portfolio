@@ -18,12 +18,13 @@ Create a file in `src/content/blog`, for example `src/content/blog/first-note.md
 title: First note
 description: One sentence about the piece.
 date: 2026-11-12
+medium: https://medium.com/@thebillyorr/example
 ---
 
 The essay goes here.
 ```
 
-The date is a calendar day, `YYYY-MM-DD`. The file name becomes the URL: `/blog/first-note`.
+The date is a calendar day, `YYYY-MM-DD`. The file name becomes the URL: `/blog/first-note`. `medium` is optional. When it is set, the post shows a link beside the date.
 
 ## Add a project
 

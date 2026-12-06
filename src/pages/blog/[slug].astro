@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ReadingRail from '../../components/ReadingRail.astro';
 import { formatDate, isoDate } from '../../lib/dates';
 import { getPosts } from '../../lib/posts';
 import { render } from 'astro:content';
@@ -21,9 +22,17 @@ const { Content } = await render(post);
     <h1>{post.data.title}</h1>
     <p class="date">
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      {
+        post.data.medium && (
+          <a href={post.data.medium} target="_blank" rel="noopener noreferrer">
+            Read it on Medium
+          </a>
+        )
+      }
     </p>
     <div class="prose">
       <Content />
     </div>
   </article>
+  <ReadingRail />
 </Layout>

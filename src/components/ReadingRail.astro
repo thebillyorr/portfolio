@@ -1,0 +1,106 @@
+---
+/**
+ * Desktop-only section rail for long posts.
+ * Top-level sections only: equal hairlines, labels while hovered.
+ */
+---
+
+<nav class="reading-rail" aria-label="On this page" hidden>
+  <ol class="reading-rail-list"></ol>
+</nav>
+
+<script>
+  function initReadingRail() {
+    const rail = document.querySelector('.reading-rail');
+    const list = document.querySelector('.reading-rail-list');
+    const prose = document.querySelector('.prose');
+    if (!(rail instanceof HTMLElement) || !(list instanceof HTMLOListElement) || !prose) return;
+
+    const headings = [...prose.querySelectorAll('h2[id]')].filter(
+      (el) => el instanceof HTMLHeadingElement,
+    );
+
+    if (headings.length < 2) {
+      rail.hidden = true;
+      return;
+    }
+
+    list.replaceChildren();
+    /** @type {HTMLAnchorElement[]} */
+    const links = [];
+
+    for (const heading of headings) {
+      const item = document.createElement('li');
+      item.className = 'reading-rail-item';
+
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.className = 'reading-rail-link';
+      link.dataset.target = heading.id;
+
+      const mark = document.createElement('span');
+      mark.className = 'reading-rail-mark';
+      mark.setAttribute('aria-hidden', 'true');
+
+      const label = document.createElement('span');
+      label.className = 'reading-rail-label';
+      label.textContent = heading.textContent?.trim() ?? heading.id;
+
+      link.append(mark, label);
+      item.append(link);
+      list.append(item);
+      links.push(link);
+    }
+
+    rail.hidden = false;
+
+    const setExpanded = (on) => {
+      rail.classList.toggle('is-expanded', on);
+    };
+
+    rail.addEventListener('pointerenter', () => setExpanded(true));
+    rail.addEventListener('pointerleave', () => setExpanded(false));
+
+    const setActive = (id) => {
+      for (const link of links) {
+        const on = id !== null && link.dataset.target === id;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const updateFromScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.28;
+      let current = headings[0]?.id ?? null;
+      for (const heading of headings) {
+        const top = heading.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) current = heading.id;
+        else break;
+      }
+      setActive(current);
+    };
+
+    list.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a.reading-rail-link');
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const id = link.dataset.target;
+      const heading = id ? document.getElementById(id) : null;
+      if (!heading) return;
+      event.preventDefault();
+      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', `#${id}`);
+      setActive(id);
+      link.blur();
+      setExpanded(false);
+    });
+
+    window.addEventListener('scroll', updateFromScroll, { passive: true });
+    window.addEventListener('resize', updateFromScroll);
+    updateFromScroll();
+  }
+
+  initReadingRail();
+</script>

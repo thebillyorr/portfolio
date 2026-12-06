@@ -1,0 +1,10 @@
+.gcloudignore
+.git
+.gitignore
+.astro/
+.DS_Store
+.env
+.env.*
+node_modules/
+src/
+public/

@@ -1,13 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { projects } from '../data/projects';
+import { formatDate, isoDate } from '../lib/dates';
+import { getPosts, postPath } from '../lib/posts';
 
-const description =
-  'Billy Orr builds small software and writes about the work. Background in cybersecurity.';
+const description = 'Billy Orr works between cybersecurity and creative design.';
+const posts = await getPosts();
+const featuredPost = posts.find((post) => post.id === 'chinese-word-segmentation');
+const featuredProject = projects.find((project) => project.name === 'SquareUp');
 ---
 
 <Layout title="Billy Orr" description={description} home>
-  <p>
-    I build small pieces of software, and this is where I write about them. My background is in
-    cybersecurity.
-  </p>
+  <p>I work between cybersecurity and creative design.</p>
+  <ul class="rows">
+    {
+      featuredPost && (
+        <li>
+          <a href={postPath(featuredPost)}>
+            <span class="row-head">
+              <span class="title">{featuredPost.data.title}</span>
+              <time datetime={isoDate(featuredPost.data.date)}>{formatDate(featuredPost.data.date)}</time>
+            </span>
+            <span class="desc">{featuredPost.data.description}</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      featuredProject && (
+        <li>
+          <a href={featuredProject.href} target="_blank" rel="noopener noreferrer">
+            <span class="title">{featuredProject.name}</span>
+            <span class="desc">{featuredProject.summary}</span>
+          </a>
+        </li>
+      )
+    }
+  </ul>
 </Layout>

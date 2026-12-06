@@ -1,4 +1,7 @@
 import { defineConfig } from 'astro/config';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import rehypeSlug from 'rehype-slug';
 
 function externalLinks() {
   return (tree) => {
@@ -21,6 +24,7 @@ export default defineConfig({
     shikiConfig: {
       theme: 'min-light',
     },
-    rehypePlugins: [externalLinks],
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex, rehypeSlug, externalLinks],
   },
 });
