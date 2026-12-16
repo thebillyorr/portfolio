@@ -7,12 +7,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'SquareUp',
-    summary: 'A way to split expenses.',
+    summary: 'A shared ledger for group expenses — no accounts, just the link.',
     href: 'https://squareup.thebillyorr.com',
   },
   {
-    name: 'MP3',
-    summary: 'A music player.',
+    name: 'Bootleg MP3',
+    summary: 'A minimalist archive player for soundtracks.',
     href: 'https://mp3.thebillyorr.com',
   },
 ];

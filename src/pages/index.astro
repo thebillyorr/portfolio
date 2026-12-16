@@ -7,34 +7,43 @@ import { getPosts, postPath } from '../lib/posts';
 const description = 'Billy Orr works between cybersecurity and creative design.';
 const posts = await getPosts();
 const featuredPost = posts.find((post) => post.id === 'chinese-word-segmentation');
-const featuredProject = projects.find((project) => project.name === 'SquareUp');
 ---
 
 <Layout title="Billy Orr" description={description} home>
-  <p>I work between cybersecurity and creative design.</p>
-  <ul class="rows">
-    {
-      featuredPost && (
-        <li>
-          <a href={postPath(featuredPost)}>
-            <span class="row-head">
-              <span class="title">{featuredPost.data.title}</span>
-              <time datetime={isoDate(featuredPost.data.date)}>{formatDate(featuredPost.data.date)}</time>
-            </span>
-            <span class="desc">{featuredPost.data.description}</span>
-          </a>
-        </li>
-      )
-    }
-    {
-      featuredProject && (
-        <li>
-          <a href={featuredProject.href} target="_blank" rel="noopener noreferrer">
-            <span class="title">{featuredProject.name}</span>
-            <span class="desc">{featuredProject.summary}</span>
-          </a>
-        </li>
-      )
-    }
-  </ul>
+  <p class="lead">I work between cybersecurity and creative design.</p>
+
+  {
+    featuredPost && (
+      <section class="block">
+        <p class="block-label">Writing</p>
+        <ul class="rows">
+          <li>
+            <a href={postPath(featuredPost)}>
+              <span class="row-head">
+                <span class="title">{featuredPost.data.title}</span>
+                <time datetime={isoDate(featuredPost.data.date)}>{formatDate(featuredPost.data.date)}</time>
+              </span>
+              <span class="desc">{featuredPost.data.description}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="block">
+    <p class="block-label">Projects</p>
+    <ul class="rows">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={project.href} target="_blank" rel="noopener noreferrer">
+              <span class="title">{project.name}</span>
+              <span class="desc">{project.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Layout>
